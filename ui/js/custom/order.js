@@ -16,6 +16,25 @@ $(function () {
     });
 });
 
+function calculateValue() {
+    var grandTotal = 0;
+
+    $("#itemsInOrder .product-item").each(function () {
+
+        var price = parseFloat($(this).find(".product-price").val()) || 0;
+        var quantity = parseFloat($(this).find(".product-qty").val()) || 0;
+
+        var itemTotal = price * quantity;
+
+        $(this).find(".product-total").val(itemTotal.toFixed(2));
+
+        grandTotal += itemTotal;
+    });
+
+    $("#product_grand_total").val(grandTotal.toFixed(2));
+}
+
+
 $("#addMoreButton").click(function () {
     var row = $(".product-box").html();
     $(".product-box-extra").append(row);
@@ -38,7 +57,7 @@ $(document).on("change", ".cart-product", function (){
     calculateValue();
 });
 
-$(document).on("change", ".product-qty", function (e){
+$(document).on("input change", ".product-qty", function (){
     calculateValue();
 });
 
